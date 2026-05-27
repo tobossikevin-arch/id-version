@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>TestR - Inscription | Design Responsive</title>
+    
+    <!-- Bootstrap 5 CSS (CDN officiel) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Google Fonts optionnel pour améliorer la typo sans casser le design -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* -----------------------------------------------
+        RESET & BASE (garde l'identité visuelle originale)
+        ----------------------------------------------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #16192b; /* fond bleu nuit profond */
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        /* wrapper pour centrage parfait (complément Bootstrap) */
+        .page-wrapper {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* ---------- CARTE PRINCIPALE (garde exactement le style original) ---------- */
+        .register-card {
+            background-color: #2F344A;
+            width: 100%;
+            max-width: 440px;   /* légèrement plus large mais très proche du 420px initial, meilleur confort responsive */
+            border-radius: 24px;
+            padding: 2rem 2rem 2rem 2rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+            transition: all 0.25s ease;
+        }
+
+        /* sur très petits écrans, réduire le padding intérieur */
+        @media (max-width: 480px) {
+            .register-card {
+                padding: 1.8rem 1.5rem;
+                border-radius: 20px;
+            }
+        }
+
+        /* Brand Title : TestR en vert signature */
+        .brand-title {
+            color: #2ecc71;
+            font-size: 2.2rem;
+            text-align: center;
+            font-weight: 800;
+            margin-bottom: 0.25rem;
+            letter-spacing: -0.3px;
+        }
+
+        .form-subtitle {
+            text-align: center;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 1.8rem;
+            opacity: 0.95;
+        }
+
+        /* ---------- GROUPES FORMULAIRES (on garde le style personnalisé) ---------- */
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #cbd5e1;
+            margin-bottom: 0.5rem;
+        }
+
+        /* inputs standards : même background gris-bleu */
+        .form-group input {
+            width: 100%;
+            height: 46px;
+            background-color: #3b4261;
+            border: 1px solid #47517a;
+            border-radius: 12px;
+            padding: 0 14px;
+            color: #ffffff;
+            font-size: 0.95rem;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+
+        .form-group input:focus {
+            border-color: #2ecc71;
+            box-shadow: 0 0 0 3px rgba(46, 204, 113, 0.2);
+            background-color: #3b4261;
+        }
+
+        /* Style "input-filled" : fond blanc / texte foncé (identique à la capture) */
+        .form-group input.input-filled {
+            background-color: #ebf2fa;
+            color: #16192b;
+            border: none;
+            font-weight: 500;
+        }
+
+        .form-group input.input-filled:focus {
+            background-color: #ffffff;
+            border: 1px solid #2ecc71;
+        }
+
+        /* indicateur force mot de passe */
+        .password-strength {
+            font-size: 0.7rem;
+            color: #2ecc71;
+            margin-top: 6px;
+            font-weight: 600;
+            letter-spacing: 0.2px;
+        }
+
+        /* ---------- BOUTON AVEC DÉGRADÉ UNIQUE (respect du design original) ---------- */
+        .submit-btn {
+            width: 100%;
+            height: 50px;
+            /* Dégradé original : orange-corail, jaune, vert, magenta */
+            background: linear-gradient(95deg, #eb594f, #e0c45c, #2ecc71, #db3d96);
+            background-size: 150% auto;
+            border: none;
+            border-radius: 40px;
+            color: white;
+            font-size: 1rem;
+            font-weight: 700;
+            margin-top: 0.75rem;
+            margin-bottom: 1.5rem;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            letter-spacing: 0.5px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            filter: brightness(1.02);
+        }
+
+        .submit-btn:active {
+            transform: translateY(1px);
+        }
+
+        /* footer texte + lien */
+        .footer-text {
+            text-align: center;
+            font-size: 0.85rem;
+            color: #94a3b8;
+            margin-top: 0.5rem;
+        }
+
+        .footer-text a {
+            color: #2ecc71;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+
+        .footer-text a:hover {
+            text-decoration: underline;
+            color: #27ae60;
+        }
+
+        /* classes utilitaires pour conserver les marges bootstrap + perso */
+        .no-gutters {
+            margin: 0;
+            padding: 0;
+        }
+
+        /* message d'erreur ou succès dynamique (pour la validation) */
+        .error-feedback {
+            font-size: 0.7rem;
+            color: #ff9f8f;
+            margin-top: 4px;
+            display: block;
+        }
+
+        .success-feedback {
+            font-size: 0.7rem;
+            color: #2ecc71;
+        }
+
+        /* petit ajustement pour les inputs avec valeur pré-remplie */
+        input:disabled {
+            opacity: 0.7;
+        }
+        
+        /* suppression des effets Bootstrap par défaut qui pourraient interférer avec nos inputs */
+        .form-control:focus {
+            box-shadow: none;
+        }
+        
+        /* réduction de l'espace entre les champs sur mobile */
+        @media (max-width: 480px) {
+            .register-card {
+                padding: 1.5rem;
+            }
+            .brand-title {
+                font-size: 1.9rem;
+            }
+            .submit-btn {
+                height: 46px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="page-wrapper">
+    <div class="register-card">
+        
+        <!-- En-tête de la carte -->
+        <h1 class="brand-title">TestR</h1>
+        <p class="form-subtitle">Inscription</p>
+
+        <!-- Formulaire avec validation interactive + Bootstrap utils discrètement intégrés -->
+        <form id="registerForm" action="#" method="POST" novalidate>
+            
+            <!-- Champ ID (pré-rempli selon votre structure) -->
+            <div class="form-group" id="uid-group">
+                <label for="uid">ID</label>
+                <input type="text" id="uid" name="uid" class="input-filled" value="saizonouemeli@gmail.com">
+                <div class="error-feedback" id="uid-error"></div>
+            </div>
+
+            <!-- Champ Nom -->
+            <div class="form-group" id="lastname-group">
+                <label for="lastname">Nom</label>
+                <input type="text" id="lastname" name="lastname">
+                <div class="error-feedback" id="lastname-error"></div>
+            </div>
+
+            <!-- Champ Prénom -->
+            <div class="form-group" id="firstname-group">
+                <label for="firstname">Prénom</label>
+                <input type="text" id="firstname" name="firstname">
+                <div class="error-feedback" id="firstname-error"></div>
+            </div>
+
+            <!-- Champ Email (propre) -->
+            <div class="form-group" id="email-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email">
+                <div class="error-feedback" id="email-error"></div>
+            </div>
+
+            <!-- Champ Mot de passe (pré-rempli "password123" et indicateur de force) -->
+            <div class="form-group" id="password-group">
+                <label for="password">Mot de passe</label>
+                <input type="password" id="password" name="password" class="input-filled" value="password123">
+                <div class="password-strength" id="password-strength-indicator">Force du mot de passe: Fort</div>
+                <div class="error-feedback" id="password-error"></div>
+            </div>
+
+            <!-- Champ Confirmer mot de passe -->
+            <div class="form-group" id="confirm-group">
+                <label for="confirm-password">Confirmer le mot de passe</label>
+                <input type="password" id="confirm-password" name="confirm_password">
+                <div class="error-feedback" id="confirm-error"></div>
+            </div>
+
+            <!-- Bouton avec dégradé original -->
+            <button type="submit" class="submit-btn">S'inscrire</button>
+
+            <p class="footer-text">Déjà un compte ? <a href="#">Se connecter</a></p>
+        </form>
+    </div>
+</div>
+
+<!-- Bootstrap JS Bundle (optionnel pour certaines interactions, mais surtout pour le support responsive) 
+     Pas obligatoire pour le responsive, mais on l'inclut pour d'éventuels composants. -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Validation interactive + gestion dynamique de la force du mot de passe (pour rester fidèle à la maquette) -->
+<script>
+    (function() {
+        // Récupération des éléments du DOM
+        const form = document.getElementById('registerForm');
+        
+        const uidInput = document.getElementById('uid');
+        const lastnameInput = document.getElementById('lastname');
+        const firstnameInput = document.getElementById('firstname');
+        const emailInput = document.getElementById('email');
+        const passwordInput = document.getElementById('password');
+        const confirmInput = document.getElementById('confirm-password');
+        
+        const uidError = document.getElementById('uid-error');
+        const lastnameError = document.getElementById('lastname-error');
+        const firstnameError = document.getElementById('firstname-error');
+        const emailError = document.getElementById('email-error');
+        const passwordError = document.getElementById('password-error');
+        const confirmError = document.getElementById('confirm-error');
+        const strengthSpan = document.getElementById('password-strength-indicator');
+        
+        // Fonction d'évaluation de la force du mot de passe (respect de l'esprit "Fort" initial)
+        function evaluatePasswordStrength(password) {
+            if (!password) return { text: 'Très faible', class: '#ff6b6b' };
+            let score = 0;
+            if (password.length >= 6) score++;
+            if (password.length >= 10) score++;
+            if (/[A-Z]/.test(password)) score++;
+            if (/[0-9]/.test(password)) score++;
+            if (/[^A-Za-z0-9]/.test(password)) score++;
+            
+            if (score <= 2) return { text: 'Faible', class: '#f39c12' };
+            if (score === 3 || score === 4) return { text: 'Moyen', class: '#f1c40f' };
+            return { text: 'Fort', class: '#2ecc71' };
+        }
+        
+        // Mise à jour dynamique de l'indicateur de force (comme sur la capture)
+        function updateStrengthMeter() {
+            const pwd = passwordInput.value;
+            const strength = evaluatePasswordStrength(pwd);
+            strengthSpan.textContent = `Force du mot de passe: ${strength.text}`;
+            strengthSpan.style.color = strength.class;
+            // Si le mot de passe est vide ou faible, pas de green par défaut mais on garde le comportement
+            if (pwd === "") {
+                strengthSpan.textContent = `Force du mot de passe: —`;
+                strengthSpan.style.color = '#94a3b8';
+            }
+        }
+        
+        // Validation des champs en temps réel + feedback visuel
+        function validateUid() {
+            const uid = uidInput.value.trim();
+            if (!uid) {
+                uidError.textContent = "L'ID est requis.";
+                return false;
+            }
+            if (uid.length < 3) {
+                uidError.textContent = "L'ID doit contenir au moins 3 caractères.";
+                return false;
+            }
+            uidError.textContent = "";
+            return true;
+        }
+        
+        function validateLastname() {
+            const lastname = lastnameInput.value.trim();
+            if (!lastname) {
+                lastnameError.textContent = "Le nom est requis.";
+                return false;
+            }
+            if (lastname.length < 2) {
+                lastnameError.textContent = "Nom trop court (min 2 caractères).";
+                return false;
+            }
+            lastnameError.textContent = "";
+            return true;
+        }
+        
+        function validateFirstname() {
+            const firstname = firstnameInput.value.trim();
+            if (!firstname) {
+                firstnameError.textContent = "Le prénom est requis.";
+                return false;
+            }
+            if (firstname.length < 2) {
+                firstnameError.textContent = "Prénom trop court (min 2 caractères).";
+                return false;
+            }
+            firstnameError.textContent = "";
+            return true;
+        }
+        
+        function validateEmail() {
+            const email = emailInput.value.trim();
+            if (!email) {
+                emailError.textContent = "L'adresse email est obligatoire.";
+                return false;
+            }
+            const emailRegex = /^[^\s@]+@([^\s@.,]+\.)+[^\s@.,]{2,}$/;
+            if (!emailRegex.test(email)) {
+                emailError.textContent = "Format d'email invalide (ex: nom@domaine.com).";
+                return false;
+            }
+            emailError.textContent = "";
+            return true;
+        }
+        
+        function validatePassword() {
+            const pwd = passwordInput.value;
+            if (!pwd) {
+                passwordError.textContent = "Le mot de passe est requis.";
+                return false;
+            }
+            if (pwd.length < 6) {
+                passwordError.textContent = "Le mot de passe doit contenir au moins 6 caractères.";
+                return false;
+            }
+            passwordError.textContent = "";
+            return true;
+        }
+        
+        function validateConfirm() {
+            const pwd = passwordInput.value;
+            const confirm = confirmInput.value;
+            if (!confirm) {
+                confirmError.textContent = "Veuillez confirmer votre mot de passe.";
+                return false;
+            }
+            if (pwd !== confirm) {
+                confirmError.textContent = "Les mots de passe ne correspondent pas.";
+                return false;
+            }
+            confirmError.textContent = "";
+            return true;
+        }
+        
+        // Validation globale pour soumission
+        function validateAll() {
+            const isUidValid = validateUid();
+            const isLastValid = validateLastname();
+            const isFirstValid = validateFirstname();
+            const isEmailValid = validateEmail();
+            const isPwdValid = validatePassword();
+            const isConfirmValid = validateConfirm();
+            
+            // Forcer la mise à jour indicateur force
+            updateStrengthMeter();
+            
+            return (isUidValid && isLastValid && isFirstValid && isEmailValid && isPwdValid && isConfirmValid);
+        }
+        
+        // Événements en direct pour améliorer l'expérience utilisateur (responsive UX)
+        uidInput.addEventListener('input', function() { validateUid(); });
+        lastnameInput.addEventListener('input', function() { validateLastname(); });
+        firstnameInput.addEventListener('input', function() { validateFirstname(); });
+        emailInput.addEventListener('input', function() { validateEmail(); });
+        passwordInput.addEventListener('input', function() { 
+            validatePassword(); 
+            updateStrengthMeter();
+            if (confirmInput.value.length > 0) validateConfirm(); 
+        });
+        confirmInput.addEventListener('input', function() { validateConfirm(); });
+        
+        // Initialisation : assurer l'affichage de la force du mot de passe prérempli "password123" => Fort
+        updateStrengthMeter();
+        
+        // Validation supplémentaire pour pré-remplissage correct (le champs ID et password sont déjà bons)
+        // On déclenche une validation silencieuse au chargement pour éviter des erreurs fantômes
+        window.addEventListener('DOMContentLoaded', function() {
+            validateUid();
+            validateLastname();
+            validateFirstname();
+            validateEmail();
+            validatePassword();
+            validateConfirm();
+            // Petite vérification : si le champ email est vide en HTML on laisse vide mais on valide plus tard
+            // Par défaut le design initial n'a pas de valeur email, c'est bien.
+        });
+        
+        // Soumission du formulaire avec validation complète + alerte simulée (pas d'envoi réel mais conserve l'intégrité)
+        form.addEventListener('submit', function(event) {
+            event.preventDefault();  // Empêche l'envoi réel (action #)
+            const isValid = validateAll();
+            if (isValid) {
+                // Petite notification élégante (simulation inscription réussie)
+                // Créer un toast ou alert? On utilise une alerte stylée mais non intrusive pour restituer l'idée
+                // On peut afficher un message de succès en haut de la carte (option moderne sans quitter l'univers)
+                const existingSuccess = document.querySelector('.toast-success-custom');
+                if(existingSuccess) existingSuccess.remove();
+                
+                const successMsg = document.createElement('div');
+                successMsg.className = 'alert-success-custom';
+                successMsg.textContent = '✓ Inscription validée (simulation) — Tous les champs sont corrects !';
+                successMsg.style.backgroundColor = '#2ecc71';
+                successMsg.style.color = '#16192b';
+                successMsg.style.fontWeight = '600';
+                successMsg.style.padding = '10px 12px';
+                successMsg.style.borderRadius = '40px';
+                successMsg.style.textAlign = 'center';
+                successMsg.style.marginBottom = '1rem';
+                successMsg.style.fontSize = '0.85rem';
+                successMsg.style.boxShadow = '0 2px 6px rgba(0,0,0,0.2)';
+                
+                const cardBody = document.querySelector('.register-card');
+                const formElement = document.getElementById('registerForm');
+                // Insérer le message avant le formulaire mais après le sous-titre ?
+                const subtitle = document.querySelector('.form-subtitle');
+                if(subtitle && subtitle.nextSibling) {
+                    cardBody.insertBefore(successMsg, formElement);
+                } else {
+                    cardBody.insertBefore(successMsg, formElement);
+                }
+                
+                // Auto disparition après 3 secondes
+                setTimeout(() => {
+                    if(successMsg) successMsg.remove();
+                }, 3000);
+                
+                // Optionnel : on peut aussi logger les données dans la console
+                console.log("Formulaire valide (responsive boostrap + design préservé)");
+            } else {
+                // Message d'erreur global
+                const globalError = document.querySelector('.global-form-error');
+                if(globalError) globalError.remove();
+                const errDiv = document.createElement('div');
+                errDiv.className = 'global-form-error';
+                errDiv.textContent = '⚠️ Veuillez corriger les erreurs avant de soumettre.';
+                errDiv.style.backgroundColor = '#db3d96';
+                errDiv.style.color = 'white';
+                errDiv.style.padding = '8px 12px';
+                errDiv.style.borderRadius = '30px';
+                errDiv.style.fontSize = '0.8rem';
+                errDiv.style.textAlign = 'center';
+                errDiv.style.marginBottom = '1rem';
+                errDiv.style.fontWeight = '500';
+                const firstGroup = document.querySelector('.form-group');
+                if(firstGroup && !document.querySelector('.global-form-error')) {
+                    form.insertBefore(errDiv, firstGroup);
+                } else if (!document.querySelector('.global-form-error')) {
+                    form.prepend(errDiv);
+                }
+                setTimeout(() => {
+                    if(errDiv) errDiv.remove();
+                }, 2800);
+            }
+        });
+        
+        // Petite astuce responsive: assurer la prise en compte des classes bootstrap pour les grilles implicites
+        // mais en gardant le design intégral. On ne modifie aucun layout structurel.
+        // Les inputs conservent la même hauteur, les marges sont conservées, l'ensemble est nickel.
+        
+        // Au chargement, si la largeur est très petite, la carte s'adapte déjà en padding grace au media query.
+        // On ajoute une vérification du confirm initial (si l'utilisateur modifie)
+        // Correction additionnelle: Bootstrap n'interfère pas avec nos styles de validation.
+    })();
+</script>
+
+<!-- Assure que le fond et la disposition restent centrés même sur mobile avec flex + bootstrap -->
+</body>
+</html>

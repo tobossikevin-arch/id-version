@@ -1,0 +1,134 @@
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* IMPORTANT : empêche les paddings d'étirer les blocs au-delà de leur width */
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #16192b; /* Fond bleu nuit très sombre de l'image */
+    color: #ffffff;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.page-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.register-card {
+    background-color: #2F344A; /* Couleur de la carte centrale */
+    width: 100%;
+    max-width: 420px; /* SÉCURITÉ : Le formulaire ne s'étirera jamais au-delà de 420px */
+    border-radius: 16px;
+    padding: 40px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+}
+
+.brand-title {
+    color: #2ecc71; /* Le vert clair emblématique de TestR */
+    font-size: 2rem;
+    text-align: center;
+    font-weight: 700;
+    margin-bottom: 5px;
+    letter-spacing: 0.5px;
+}
+
+.form-subtitle {
+    text-align: center;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 25px;
+}
+
+/* ==========================================
+   CHAMPS DE SAISIE (INPUTS)
+   ========================================== */
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #cbd5e1;
+    margin-bottom: 6px;
+}
+
+/* Style des inputs vides par défaut */
+.form-group input {
+    width: 100%;
+    height: 42px;
+    background-color: #3b4261; /* Fond bleu-gris opaque */
+    border: 1px solid #47517a;
+    border-radius: 8px;
+    padding: 0 14px;
+    color: #ffffff;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.form-group input:focus {
+    border-color: #2ecc71; /* Accentuation au focus */
+}
+
+/* Style des inputs contenant déjà une valeur (ex: ID et Mot de passe sur la capture) */
+.form-group input.input-filled {
+    background-color: #ebf2fa; /* Blanc éclatant */
+    color: #16192b; /* Texte sombre pour une lisibilité parfaite */
+    border: none;
+}
+
+/* Indicateur sous le mot de passe */
+.password-strength {
+    font-size: 0.75rem;
+    color: #2ecc71; /* Vert indiquant un mot de passe sécurisé */
+    margin-top: 5px;
+    font-weight: 600;
+}
+
+/* ==========================================
+   BOUTON DE SOUMISSION GRADIENT
+   ========================================== */
+.submit-btn {
+    width: 100%;
+    height: 46px;
+    /* Dégradé de couleur fidèle (Orange-Corail vers Rose-Violet) */
+    background: linear-gradient(90deg, #eb594f, rgb(211, 211, 109), green, #db3d96);
+    border: none;
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 700;
+    margin-top: 12px;
+    margin-bottom: 18px;
+    cursor: pointer;
+}
+
+/* ==========================================
+   LIEN DU BAS (FOOTER)
+   ========================================== */
+.footer-text {
+    text-align: center;
+    font-size: 0.85rem;
+    color: #94a3b8;
+}
+
+.footer-text a {
+    color: #2ecc71;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.footer-text a:hover {
+    text-decoration: underline;
+}
